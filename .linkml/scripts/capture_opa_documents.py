@@ -42,8 +42,8 @@ OUT = ROOT / "tests" / "data" / "captured"
 
 # OPA's image of the merged release, by the digest of its multi-platform index.
 IMAGE = (
-    "docker.io/openpolicyagent/opa:1.22.2-static"
-    "@sha256:805656c845fb626b856fb4b4799d6c91e053a41eecc48537f4f1c2fd6974fbdd"
+    "docker.io/openpolicyagent/opa:1.23.2-static"
+    "@sha256:b80fa434c2b3bc6ebe218cb5d49dc4569eaf9fa2c17f49240345c87e63983de3"
 )
 CLI = os.environ.get("OPA_CONTAINER_CLI", "podman")
 # The container's user, which owns what OPA writes into the work folder. Rootless

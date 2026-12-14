@@ -1,24 +1,24 @@
 {
   "labels": {
-    "id": "0e82b58c-d645-408e-9117-82be944ae3b4",
+    "id": "aac915be-0ba6-4bd7-bcf9-3ec0df6b95a4",
     "region": "eu-west-1",
-    "version": "1.22.2"
+    "version": "1.23.2"
   },
   "bundles": {
     "authz": {
       "name": "authz",
       "active_revision": "rev-1",
-      "last_successful_activation": "2026-11-07T10:29:09.233910056Z",
+      "last_successful_activation": "2026-12-14T23:29:18.953610594Z",
       "type": "snapshot",
-      "size": 591,
-      "last_successful_download": "2026-11-07T10:29:09.228259994Z",
-      "last_successful_request": "2026-11-07T10:29:09.228259994Z",
-      "last_request": "2026-11-07T10:29:09.228259994Z",
+      "size": 585,
+      "last_successful_download": "2026-12-14T23:29:18.952964496Z",
+      "last_successful_request": "2026-12-14T23:29:18.952964496Z",
+      "last_request": "2026-12-14T23:29:18.952964496Z",
       "metrics": {
-        "timer_bundle_request_ns": 1839947,
-        "timer_rego_load_bundles_ns": 6822186,
-        "timer_rego_module_compile_ns": 763891,
-        "timer_rego_module_parse_ns": 617634
+        "timer_bundle_request_ns": 616414,
+        "timer_rego_load_bundles_ns": 1108217,
+        "timer_rego_module_compile_ns": 453073,
+        "timer_rego_module_parse_ns": 296332
       }
     },
     "missing": {
@@ -26,11 +26,11 @@
       "last_successful_activation": "0001-01-01T00:00:00Z",
       "last_successful_download": "0001-01-01T00:00:00Z",
       "last_successful_request": "0001-01-01T00:00:00Z",
-      "last_request": "2026-11-07T10:29:10.665010202Z",
+      "last_request": "2026-12-14T23:29:19.286225652Z",
       "code": "bundle_error",
       "message": "server replied with Not Found",
       "metrics": {
-        "timer_bundle_request_ns": 706977
+        "timer_bundle_request_ns": 495744
       },
       "http_code": 404
     }
@@ -52,7 +52,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200060696Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835300398Z"
             }
           }
         ],
@@ -65,8 +65,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.002487053,
-              "createdTimestamp": "2026-11-07T10:29:09.200064467Z"
+              "value": 0.00172229,
+              "createdTimestamp": "2026-12-14T23:29:17.835304395Z"
             }
           }
         ],
@@ -79,8 +79,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.011635018,
-              "createdTimestamp": "2026-11-07T10:29:09.200066721Z"
+              "value": 0.020024307,
+              "createdTimestamp": "2026-12-14T23:29:17.835306727Z"
             }
           }
         ],
@@ -93,8 +93,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.016787751,
-              "createdTimestamp": "2026-11-07T10:29:09.200071317Z"
+              "value": 0.013741838,
+              "createdTimestamp": "2026-12-14T23:29:17.835308821Z"
             }
           }
         ],
@@ -107,8 +107,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.001875775,
-              "createdTimestamp": "2026-11-07T10:29:09.200073082Z"
+              "value": 0.002047735,
+              "createdTimestamp": "2026-12-14T23:29:17.835310545Z"
             }
           }
         ],
@@ -121,8 +121,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.032785597,
-              "createdTimestamp": "2026-11-07T10:29:09.200074487Z"
+              "value": 0.03753617,
+              "createdTimestamp": "2026-12-14T23:29:17.835311955Z"
             }
           }
         ],
@@ -135,8 +135,8 @@
         "metric": [
           {
             "counter": {
-              "value": 3.493574023,
-              "createdTimestamp": "2026-11-07T10:29:09.200076257Z"
+              "value": 3.13566435,
+              "createdTimestamp": "2026-12-14T23:29:17.835313414Z"
             }
           }
         ],
@@ -149,8 +149,8 @@
         "metric": [
           {
             "counter": {
-              "value": 1.6e-07,
-              "createdTimestamp": "2026-11-07T10:29:09.200077988Z"
+              "value": 1.86e-07,
+              "createdTimestamp": "2026-12-14T23:29:17.835314991Z"
             }
           }
         ],
@@ -163,8 +163,8 @@
         "metric": [
           {
             "counter": {
-              "value": 1.98e-07,
-              "createdTimestamp": "2026-11-07T10:29:09.200079584Z"
+              "value": 1.75e-07,
+              "createdTimestamp": "2026-12-14T23:29:17.835354868Z"
             }
           }
         ],
@@ -177,8 +177,8 @@
         "metric": [
           {
             "counter": {
-              "value": 3.58e-07,
-              "createdTimestamp": "2026-11-07T10:29:09.200081069Z"
+              "value": 3.61e-07,
+              "createdTimestamp": "2026-12-14T23:29:17.835356681Z"
             }
           }
         ],
@@ -191,8 +191,8 @@
         "metric": [
           {
             "counter": {
-              "value": 3.638562372,
-              "createdTimestamp": "2026-11-07T10:29:09.200082508Z"
+              "value": 3.33332172,
+              "createdTimestamp": "2026-12-14T23:29:17.835358106Z"
             }
           }
         ],
@@ -205,8 +205,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.112202394,
-              "createdTimestamp": "2026-11-07T10:29:09.200083865Z"
+              "value": 0.160120839,
+              "createdTimestamp": "2026-12-14T23:29:17.835359489Z"
             }
           }
         ],
@@ -220,7 +220,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200085353Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835360958Z"
             }
           }
         ],
@@ -234,7 +234,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200086751Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835362314Z"
             }
           }
         ],
@@ -248,7 +248,7 @@
           {
             "counter": {
               "value": 9,
-              "createdTimestamp": "2026-11-07T10:29:09.200088441Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835363786Z"
             }
           }
         ],
@@ -262,7 +262,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200089782Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835365132Z"
             }
           }
         ],
@@ -276,7 +276,7 @@
           {
             "counter": {
               "value": 9,
-              "createdTimestamp": "2026-11-07T10:29:09.200091310Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835366585Z"
             }
           }
         ],
@@ -290,27 +290,27 @@
           {
             "summary": {
               "sampleCount": "9",
-              "sampleSum": 0.000598197,
+              "sampleSum": 0.002569188,
               "quantile": [
                 {
                   "quantile": 0,
-                  "value": 3.1604e-05
+                  "value": 2.7499e-05
                 },
                 {
                   "quantile": 0.25,
-                  "value": 4.472e-05
+                  "value": 4.5134e-05
                 },
                 {
                   "quantile": 0.5,
-                  "value": 4.6261e-05
+                  "value": 6.9312e-05
                 },
                 {
                   "quantile": 0.75,
-                  "value": 5.2848e-05
+                  "value": 0.000530615
                 },
                 {
                   "quantile": 1,
-                  "value": 0.000187814
+                  "value": 0.000862044
                 }
               ]
             }
@@ -325,7 +325,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200092838Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835368112Z"
             }
           }
         ],
@@ -339,7 +339,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200094120Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835369492Z"
             }
           }
         ],
@@ -378,51 +378,51 @@
         "metric": [
           {
             "histogram": {
-              "sampleCount": "246709",
-              "sampleSum": 22933040,
+              "sampleCount": "222770",
+              "sampleSum": 22916912,
               "bucket": [
                 {
-                  "cumulativeCount": "8244",
+                  "cumulativeCount": "7015",
                   "upperBound": 8.999999999999998
                 },
                 {
-                  "cumulativeCount": "119252",
+                  "cumulativeCount": "99238",
                   "upperBound": 24.999999999999996
                 },
                 {
-                  "cumulativeCount": "195176",
+                  "cumulativeCount": "171535",
                   "upperBound": 64.99999999999999
                 },
                 {
-                  "cumulativeCount": "229915",
+                  "cumulativeCount": "205829",
                   "upperBound": 144.99999999999997
                 },
                 {
-                  "cumulativeCount": "242270",
+                  "cumulativeCount": "216758",
                   "upperBound": 320.99999999999994
                 },
                 {
-                  "cumulativeCount": "244754",
+                  "cumulativeCount": "220790",
                   "upperBound": 704.9999999999999
                 },
                 {
-                  "cumulativeCount": "246077",
+                  "cumulativeCount": "222093",
                   "upperBound": 1536.9999999999998
                 },
                 {
-                  "cumulativeCount": "246316",
+                  "cumulativeCount": "222351",
                   "upperBound": 3200.9999999999995
                 },
                 {
-                  "cumulativeCount": "246525",
+                  "cumulativeCount": "222576",
                   "upperBound": 6528.999999999999
                 },
                 {
-                  "cumulativeCount": "246584",
+                  "cumulativeCount": "222635",
                   "upperBound": 13568.999999999998
                 },
                 {
-                  "cumulativeCount": "246629",
+                  "cumulativeCount": "222682",
                   "upperBound": 27264.999999999996
                 }
               ]
@@ -438,8 +438,8 @@
         "metric": [
           {
             "counter": {
-              "value": 22933040,
-              "createdTimestamp": "2026-11-07T10:29:09.200101529Z"
+              "value": 22916912,
+              "createdTimestamp": "2026-12-14T23:29:17.835376602Z"
             }
           }
         ],
@@ -452,8 +452,8 @@
         "metric": [
           {
             "counter": {
-              "value": 246709,
-              "createdTimestamp": "2026-11-07T10:29:09.200102760Z"
+              "value": 222770,
+              "createdTimestamp": "2026-12-14T23:29:17.835377829Z"
             }
           }
         ],
@@ -466,51 +466,51 @@
         "metric": [
           {
             "histogram": {
-              "sampleCount": "195312",
-              "sampleSum": 16055816,
+              "sampleCount": "165668",
+              "sampleSum": 15404360,
               "bucket": [
                 {
-                  "cumulativeCount": "6627",
+                  "cumulativeCount": "5431",
                   "upperBound": 8.999999999999998
                 },
                 {
-                  "cumulativeCount": "97841",
+                  "cumulativeCount": "75128",
                   "upperBound": 24.999999999999996
                 },
                 {
-                  "cumulativeCount": "154321",
+                  "cumulativeCount": "126940",
                   "upperBound": 64.99999999999999
                 },
                 {
-                  "cumulativeCount": "181266",
+                  "cumulativeCount": "151957",
                   "upperBound": 144.99999999999997
                 },
                 {
-                  "cumulativeCount": "192085",
+                  "cumulativeCount": "161034",
                   "upperBound": 320.99999999999994
                 },
                 {
-                  "cumulativeCount": "193924",
+                  "cumulativeCount": "164296",
                   "upperBound": 704.9999999999999
                 },
                 {
-                  "cumulativeCount": "194930",
+                  "cumulativeCount": "165262",
                   "upperBound": 1536.9999999999998
                 },
                 {
-                  "cumulativeCount": "195068",
+                  "cumulativeCount": "165412",
                   "upperBound": 3200.9999999999995
                 },
                 {
-                  "cumulativeCount": "195207",
+                  "cumulativeCount": "165555",
                   "upperBound": 6528.999999999999
                 },
                 {
-                  "cumulativeCount": "195242",
+                  "cumulativeCount": "165592",
                   "upperBound": 13568.999999999998
                 },
                 {
-                  "cumulativeCount": "195270",
+                  "cumulativeCount": "165622",
                   "upperBound": 27264.999999999996
                 }
               ]
@@ -526,8 +526,8 @@
         "metric": [
           {
             "counter": {
-              "value": 16055816,
-              "createdTimestamp": "2026-11-07T10:29:09.200105670Z"
+              "value": 15404360,
+              "createdTimestamp": "2026-12-14T23:29:17.835380774Z"
             }
           }
         ],
@@ -540,8 +540,8 @@
         "metric": [
           {
             "counter": {
-              "value": 195312,
-              "createdTimestamp": "2026-11-07T10:29:09.200106838Z"
+              "value": 165668,
+              "createdTimestamp": "2026-12-14T23:29:17.835381991Z"
             }
           }
         ],
@@ -554,7 +554,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 11760474
+              "value": 12258162
             }
           }
         ],
@@ -567,7 +567,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 5635408
+              "value": 5884784
             }
           }
         ],
@@ -580,7 +580,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 51397
+              "value": 57102
             }
           }
         ],
@@ -593,8 +593,8 @@
         "metric": [
           {
             "counter": {
-              "value": 12024,
-              "createdTimestamp": "2026-11-07T10:29:09.200111661Z"
+              "value": 5909,
+              "createdTimestamp": "2026-12-14T23:29:17.835386987Z"
             }
           }
         ],
@@ -621,7 +621,7 @@
           {
             "histogram": {
               "sampleCount": "18",
-              "sampleSum": 0.000197248,
+              "sampleSum": 0.00034022400000000003,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -632,11 +632,11 @@
                   "upperBound": 6.399999999999999e-07
                 },
                 {
-                  "cumulativeCount": "1",
+                  "cumulativeCount": "2",
                   "upperBound": 7.167999999999999e-06
                 },
                 {
-                  "cumulativeCount": "17",
+                  "cumulativeCount": "15",
                   "upperBound": 8.191999999999999e-05
                 },
                 {
@@ -664,7 +664,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 455402
+              "value": 457258
             }
           }
         ],
@@ -677,7 +677,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 3593968
+              "value": 3962848
             }
           }
         ],
@@ -690,7 +690,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 34256
+              "value": 31336
             }
           }
         ],
@@ -703,7 +703,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 4083626
+              "value": 4451442
             }
           }
         ],
@@ -730,7 +730,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200123089Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835398703Z"
             }
           }
         ],
@@ -744,7 +744,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200124555Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835400500Z"
             }
           }
         ],
@@ -758,7 +758,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200125782Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835402140Z"
             }
           }
         ],
@@ -772,7 +772,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200127170Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835403758Z"
             }
           }
         ],
@@ -786,7 +786,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200128444Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835405263Z"
             }
           }
         ],
@@ -800,7 +800,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200129699Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835406653Z"
             }
           }
         ],
@@ -814,7 +814,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200130941Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835407959Z"
             }
           }
         ],
@@ -828,7 +828,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200132119Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835409121Z"
             }
           }
         ],
@@ -842,7 +842,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200133355Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835410517Z"
             }
           }
         ],
@@ -856,7 +856,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200138889Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835411861Z"
             }
           }
         ],
@@ -870,7 +870,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200140699Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835413533Z"
             }
           }
         ],
@@ -884,7 +884,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200141968Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835414894Z"
             }
           }
         ],
@@ -898,7 +898,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200143113Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835416115Z"
             }
           }
         ],
@@ -912,7 +912,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200144383Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835417873Z"
             }
           }
         ],
@@ -926,7 +926,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200145767Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835419316Z"
             }
           }
         ],
@@ -940,7 +940,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200147103Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835443354Z"
             }
           }
         ],
@@ -954,7 +954,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200148570Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835445136Z"
             }
           }
         ],
@@ -968,7 +968,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200153415Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835446445Z"
             }
           }
         ],
@@ -982,7 +982,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200154681Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835447742Z"
             }
           }
         ],
@@ -996,7 +996,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200155960Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835449039Z"
             }
           }
         ],
@@ -1010,7 +1010,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200157217Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835450385Z"
             }
           }
         ],
@@ -1024,7 +1024,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200158530Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835451694Z"
             }
           }
         ],
@@ -1038,7 +1038,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200160118Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835453408Z"
             }
           }
         ],
@@ -1052,7 +1052,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200161470Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835458961Z"
             }
           }
         ],
@@ -1066,7 +1066,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200162863Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835460290Z"
             }
           }
         ],
@@ -1080,7 +1080,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200164079Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835461607Z"
             }
           }
         ],
@@ -1094,7 +1094,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200165322Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835462894Z"
             }
           }
         ],
@@ -1108,7 +1108,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200166552Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835464200Z"
             }
           }
         ],
@@ -1122,7 +1122,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200167808Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835465465Z"
             }
           }
         ],
@@ -1136,7 +1136,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200169441Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835466814Z"
             }
           }
         ],
@@ -1150,7 +1150,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200170666Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835468083Z"
             }
           }
         ],
@@ -1164,7 +1164,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200171939Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835469340Z"
             }
           }
         ],
@@ -1178,7 +1178,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200173148Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835470616Z"
             }
           }
         ],
@@ -1192,7 +1192,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200174412Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835471894Z"
             }
           }
         ],
@@ -1206,7 +1206,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200175591Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835475126Z"
             }
           }
         ],
@@ -1220,7 +1220,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200176953Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835476565Z"
             }
           }
         ],
@@ -1234,7 +1234,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200178194Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835477816Z"
             }
           }
         ],
@@ -1248,7 +1248,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200179424Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835479081Z"
             }
           }
         ],
@@ -1262,7 +1262,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200180902Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835480565Z"
             }
           }
         ],
@@ -1276,7 +1276,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200182220Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835481911Z"
             }
           }
         ],
@@ -1290,7 +1290,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200183454Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835483137Z"
             }
           }
         ],
@@ -1304,7 +1304,7 @@
           {
             "counter": {
               "value": 0,
-              "createdTimestamp": "2026-11-07T10:29:09.200184646Z"
+              "createdTimestamp": "2026-12-14T23:29:17.835484380Z"
             }
           }
         ],
@@ -1317,7 +1317,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 17
+              "value": 16
             }
           }
         ]
@@ -1331,7 +1331,7 @@
             "label": [
               {
                 "name": "version",
-                "value": "go1.27.3"
+                "value": "go1.27.5"
               }
             ],
             "gauge": {
@@ -1347,7 +1347,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 630784
+              "value": 131072
             }
           }
         ],
@@ -1360,7 +1360,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 6877224
+              "value": 7512552
             }
           }
         ],
@@ -1373,7 +1373,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1179648
+              "value": 5414912
             }
           }
         ],
@@ -1399,7 +1399,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 3108824
+              "value": 2932248
             }
           }
         ],
@@ -1438,7 +1438,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 10880
+              "value": 4320
             }
           }
         ],
@@ -1451,7 +1451,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 168640
+              "value": 175200
             }
           }
         ],
@@ -1464,7 +1464,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 3757296
+              "value": 3833600
             }
           }
         ],
@@ -1490,7 +1490,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 737114
+              "value": 989029
             }
           }
         ],
@@ -1503,7 +1503,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1460406
+              "value": 1463979
             }
           }
         ],
@@ -1516,7 +1516,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 18733320
+              "value": 23259416
             }
           }
         ],
@@ -1529,7 +1529,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 6877224
+              "value": 7512552
             }
           }
         ]
@@ -1541,7 +1541,7 @@
         "metric": [
           {
             "counter": {
-              "value": 22933040
+              "value": 22916912
             }
           }
         ]
@@ -1553,7 +1553,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1460406
+              "value": 1463979
             }
           }
         ]
@@ -1565,7 +1565,7 @@
         "metric": [
           {
             "counter": {
-              "value": 207336
+              "value": 171577
             }
           }
         ]
@@ -1577,7 +1577,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 3757296
+              "value": 3833600
             }
           }
         ]
@@ -1589,7 +1589,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 6877224
+              "value": 7512552
             }
           }
         ]
@@ -1601,7 +1601,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1810432
+              "value": 5545984
             }
           }
         ]
@@ -1613,7 +1613,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 9986048
+              "value": 10444800
             }
           }
         ]
@@ -1625,7 +1625,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 51397
+              "value": 57102
             }
           }
         ]
@@ -1637,7 +1637,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1179648
+              "value": 5414912
             }
           }
         ]
@@ -1649,7 +1649,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 11796480
+              "value": 15990784
             }
           }
         ]
@@ -1661,7 +1661,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 1794047350.08864
+              "value": 1797290958.6450572
             }
           }
         ]
@@ -1673,7 +1673,7 @@
         "metric": [
           {
             "counter": {
-              "value": 258733
+              "value": 228679
             }
           }
         ]
@@ -1709,7 +1709,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 168640
+              "value": 175200
             }
           }
         ]
@@ -1733,7 +1733,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 11760474
+              "value": 12258162
             }
           }
         ]
@@ -1745,7 +1745,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 737114
+              "value": 989029
             }
           }
         ]
@@ -1781,7 +1781,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 18733320
+              "value": 23259416
             }
           }
         ]
@@ -1806,8 +1806,8 @@
         "metric": [
           {
             "counter": {
-              "value": 185,
-              "createdTimestamp": "2026-11-07T10:29:09.200205757Z"
+              "value": 198,
+              "createdTimestamp": "2026-12-14T23:29:17.835505986Z"
             }
           }
         ],
@@ -1820,7 +1820,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 27
+              "value": 28
             }
           }
         ],
@@ -1846,7 +1846,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 0
+              "value": 1
             }
           }
         ],
@@ -1859,7 +1859,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 2
+              "value": 4
             }
           }
         ],
@@ -1872,7 +1872,7 @@
         "metric": [
           {
             "gauge": {
-              "value": 24
+              "value": 22
             }
           }
         ],
@@ -1885,35 +1885,35 @@
         "metric": [
           {
             "histogram": {
-              "sampleCount": "154",
-              "sampleSum": 0.00070432,
+              "sampleCount": "331",
+              "sampleSum": 0.000853056,
               "bucket": [
                 {
-                  "cumulativeCount": "42",
+                  "cumulativeCount": "44",
                   "upperBound": 6.399999999999999e-08
                 },
                 {
-                  "cumulativeCount": "85",
+                  "cumulativeCount": "255",
                   "upperBound": 6.399999999999999e-07
                 },
                 {
-                  "cumulativeCount": "122",
+                  "cumulativeCount": "290",
                   "upperBound": 7.167999999999999e-06
                 },
                 {
-                  "cumulativeCount": "148",
+                  "cumulativeCount": "324",
                   "upperBound": 8.191999999999999e-05
                 },
                 {
-                  "cumulativeCount": "154",
+                  "cumulativeCount": "331",
                   "upperBound": 0.0009175039999999999
                 },
                 {
-                  "cumulativeCount": "154",
+                  "cumulativeCount": "331",
                   "upperBound": 0.010485759999999998
                 },
                 {
-                  "cumulativeCount": "154",
+                  "cumulativeCount": "331",
                   "upperBound": 0.11744051199999998
                 }
               ]
@@ -2018,7 +2018,7 @@
           {
             "histogram": {
               "sampleCount": "18",
-              "sampleSum": 0.000197248,
+              "sampleSum": 0.00034022400000000003,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2029,11 +2029,11 @@
                   "upperBound": 6.399999999999999e-07
                 },
                 {
-                  "cumulativeCount": "1",
+                  "cumulativeCount": "2",
                   "upperBound": 7.167999999999999e-06
                 },
                 {
-                  "cumulativeCount": "17",
+                  "cumulativeCount": "15",
                   "upperBound": 8.191999999999999e-05
                 },
                 {
@@ -2118,8 +2118,8 @@
         "metric": [
           {
             "counter": {
-              "value": 0.000200432,
-              "createdTimestamp": "2026-11-07T10:29:09.200223277Z"
+              "value": 0.000335928,
+              "createdTimestamp": "2026-12-14T23:29:17.835523605Z"
             }
           }
         ],
@@ -2159,7 +2159,7 @@
             ],
             "histogram": {
               "sampleCount": "1",
-              "sampleSum": 0.000411471,
+              "sampleSum": 0.000288976,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2202,7 +2202,7 @@
                   "upperBound": 1
                 }
               ],
-              "createdTimestamp": "2026-11-07T10:29:09.690132555Z"
+              "createdTimestamp": "2026-12-14T23:29:18.319296446Z"
             }
           },
           {
@@ -2222,7 +2222,7 @@
             ],
             "histogram": {
               "sampleCount": "2",
-              "sampleSum": 0.001188851,
+              "sampleSum": 0.001187147,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2265,7 +2265,7 @@
                   "upperBound": 1
                 }
               ],
-              "createdTimestamp": "2026-11-07T10:29:09.691566119Z"
+              "createdTimestamp": "2026-12-14T23:29:18.320660863Z"
             }
           },
           {
@@ -2285,7 +2285,7 @@
             ],
             "histogram": {
               "sampleCount": "2",
-              "sampleSum": 0.000920266,
+              "sampleSum": 0.001067109,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2308,7 +2308,7 @@
                   "upperBound": 0.0001
                 },
                 {
-                  "cumulativeCount": "2",
+                  "cumulativeCount": "1",
                   "upperBound": 0.0005
                 },
                 {
@@ -2328,7 +2328,7 @@
                   "upperBound": 1
                 }
               ],
-              "createdTimestamp": "2026-11-07T10:29:09.693588297Z"
+              "createdTimestamp": "2026-12-14T23:29:18.322909207Z"
             }
           },
           {
@@ -2348,7 +2348,7 @@
             ],
             "histogram": {
               "sampleCount": "1",
-              "sampleSum": 0.000414047,
+              "sampleSum": 0.000482557,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2391,7 +2391,7 @@
                   "upperBound": 1
                 }
               ],
-              "createdTimestamp": "2026-11-07T10:29:09.696511642Z"
+              "createdTimestamp": "2026-12-14T23:29:18.326283781Z"
             }
           },
           {
@@ -2411,7 +2411,7 @@
             ],
             "histogram": {
               "sampleCount": "1",
-              "sampleSum": 0.000484508,
+              "sampleSum": 0.000620125,
               "bucket": [
                 {
                   "cumulativeCount": "0",
@@ -2434,7 +2434,7 @@
                   "upperBound": 0.0001
                 },
                 {
-                  "cumulativeCount": "1",
+                  "cumulativeCount": "0",
                   "upperBound": 0.0005
                 },
                 {
@@ -2454,7 +2454,7 @@
                   "upperBound": 1
                 }
               ],
-              "createdTimestamp": "2026-11-07T10:29:09.695552975Z"
+              "createdTimestamp": "2026-12-14T23:29:18.325219196Z"
             }
           }
         ]

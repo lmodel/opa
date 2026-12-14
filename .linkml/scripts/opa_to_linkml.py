@@ -39,9 +39,9 @@ PROJECT = HERE.parent
 OPA = PROJECT.parent
 SCHEMA_DIR = PROJECT / "src" / "opa" / "schema"
 
-TAG = "v1.22.4"
-COMMIT = "ba39415db4b3c90cd68942a74b3cc2223ec2b23c"
-RELEASE_DATE = "2026-11-05"
+TAG = "v1.23.2"
+COMMIT = "9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568"
+RELEASE_DATE = "2026-12-09"
 BLOB = f"https://github.com/open-policy-agent/opa/blob/{COMMIT}/"
 NAMESPACE = "https://w3id.org/lmodel/opa/"
 
@@ -1036,6 +1036,10 @@ def build_bundle_manifest() -> dict:
             "Manifest",
             "file_rego_versions",
         ): "Rego versions for single files, which override `rego_version`.",
+        (
+            "Manifest",
+            "generated",
+        ): "Whether a tool generated the bundle's policies. OPA then parses them without source locations.",
         ("Manifest", "metadata"): "Metadata the bundle's author adds.",
         ("WasmResolver", "entrypoint"): "The entrypoint the module resolves.",
         ("WasmResolver", "module"): "The module's path in the bundle.",
@@ -1444,7 +1448,7 @@ def build_umbrella() -> dict:
         "built-in function metadata, the version index, the decision log event and the status "
         "report. "
         "Each module renders one format and keeps OPA's keys, so the schema checks a document "
-        "OPA writes as it is, with no key renamed. The lokf adapt copy renames seven keys "
+        "OPA writes as it is, with no key renamed. The lokf adapt copy renames eight keys "
         "LOKF defines with another meaning.",
         f"https://github.com/open-policy-agent/opa/tree/{COMMIT}",
         [m for m in MODULES if m != "opa"],
@@ -1496,6 +1500,7 @@ SHARED_IRIS = {
 # composite's JSON-LD context would read it as LOKF's.
 PROMOTED = {
     "body": "The body of an HTTP request.",
+    "generated": "Whether a tool generated a bundle's policies.",
     "revision": "A bundle's revision, a string the bundle's author chooses.",
     "source": "What a plan statement reads: a local, or an operand.",
     "target": "The local a plan statement writes its result to.",

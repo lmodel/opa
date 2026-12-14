@@ -228,16 +228,25 @@ def test_neighbours_are_the_released_assets():
 def test_names_apart_from_lokf():
     """No class, enum, type or subset name of the copy is LOKF's, and a slot
     name the two share carries LOKF's IRI. OPA's keys that LOKF defines with
-    another meaning (body, revision, source, target, timestamp, type and
-    version) are top-level slots in the source, which the copy renames with the
-    prefix."""
+    another meaning (body, generated, revision, source, target, timestamp, type
+    and version) are top-level slots in the source, which the copy renames with
+    the prefix."""
     elements, slots = _names(COPY)
     their_elements, their_slots = _names(LOKF)
     for kind in ELEMENT_KINDS:
         assert not elements[kind] & their_elements[kind], kind
     for name in slots.keys() & their_slots.keys():
         assert slots[name] == their_slots[name], name
-    keys = ("body", "revision", "source", "target", "timestamp", "type", "version")
+    keys = (
+        "body",
+        "generated",
+        "revision",
+        "source",
+        "target",
+        "timestamp",
+        "type",
+        "version",
+    )
     for key in keys:
         assert f"openpolicyagent_{key}" in slots, key
 

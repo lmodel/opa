@@ -3,24 +3,24 @@
   "annotations": [
     {
       "tag": "upstream_tag",
-      "value": "v1.22.4"
+      "value": "v1.23.2"
     },
     {
       "tag": "upstream_commit",
-      "value": "ba39415db4b3c90cd68942a74b3cc2223ec2b23c"
+      "value": "9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568"
     },
     {
       "tag": "upstream_release_date",
-      "value": "2026-11-05"
+      "value": "2026-12-09"
     },
     {
       "tag": "upstream_license",
       "value": "Apache-2.0"
     }
   ],
-  "description": "A LinkML model of eight of the JSON formats Open Policy Agent defines: the IR plan, the bundle manifest, the authorization policy input, the capabilities document, the built-in function metadata, the version index, the decision log event and the status report. Each module renders one format and keeps OPA's keys, so the schema checks a document OPA writes as it is, with no key renamed. The lokf adapt copy renames seven keys LOKF defines with another meaning.",
+  "description": "A LinkML model of eight of the JSON formats Open Policy Agent defines: the IR plan, the bundle manifest, the authorization policy input, the capabilities document, the built-in function metadata, the version index, the decision log event and the status report. Each module renders one format and keeps OPA's keys, so the schema checks a document OPA writes as it is, with no key renamed. The lokf adapt copy renames eight keys LOKF defines with another meaning.",
   "title": "Open Policy Agent (OPA)",
-  "source": "https://github.com/open-policy-agent/opa/tree/ba39415db4b3c90cd68942a74b3cc2223ec2b23c",
+  "source": "https://github.com/open-policy-agent/opa/tree/9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568",
   "see_also": [
     "https://lmodel.github.io/opa",
     "https://www.openpolicyagent.org/docs"
@@ -32,7 +32,7 @@
     "CNCF"
   ],
   "id": "https://w3id.org/lmodel/opa",
-  "version": "1.22.4",
+  "version": "1.23.2",
   "imports": [
     "linkml:types",
     "common",
@@ -488,6 +488,22 @@
       "owner": "OpaAuthorizationInput",
       "domain_of": [
         "OpaAuthorizationInput"
+      ],
+      "range": "string",
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "generated",
+      "definition_uri": "https://w3id.org/lmodel/opa/generated",
+      "description": "Whether a tool generated a bundle's policies.",
+      "from_schema": "https://w3id.org/lmodel/opa/common",
+      "mappings": [
+        "https://w3id.org/lmodel/opa/generated"
+      ],
+      "slot_uri": "https://w3id.org/lmodel/opa/generated",
+      "owner": "OpaManifest",
+      "domain_of": [
+        "OpaManifest"
       ],
       "range": "string",
       "@type": "SlotDefinition"
@@ -4509,6 +4525,27 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "OpaManifest_generated",
+      "definition_uri": "https://w3id.org/lmodel/opa/generated",
+      "description": "Whether a tool generated the bundle's policies. OPA then parses them without source locations.",
+      "from_schema": "https://w3id.org/lmodel/opa/common",
+      "mappings": [
+        "https://w3id.org/lmodel/opa/generated"
+      ],
+      "is_a": "generated",
+      "domain": "OpaManifest",
+      "slot_uri": "https://w3id.org/lmodel/opa/generated",
+      "alias": "generated",
+      "owner": "OpaManifest",
+      "domain_of": [
+        "OpaManifest"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "generated",
+      "range": "boolean",
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "OpaManifest_revision",
       "definition_uri": "https://w3id.org/lmodel/opa/revision",
       "description": "The bundle's revision, a string the bundle's author chooses.",
@@ -7227,6 +7264,7 @@
         "opa_manifest:Manifest"
       ],
       "slots": [
+        "OpaManifest_generated",
         "OpaManifest_revision",
         "opaManifest__file_rego_versions",
         "opaManifest__metadata",
@@ -10275,7 +10313,7 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "opa.yaml",
-  "source_file_date": "2026-11-16T19:02:39",
+  "source_file_date": "2026-12-14T23:28:06",
   "source_file_size": 1470,
   "@type": "SchemaDefinition",
   "@context": [

@@ -1,10 +1,10 @@
 {
   "labels": {
-    "id": "0e82b58c-d645-408e-9117-82be944ae3b4",
+    "id": "aac915be-0ba6-4bd7-bcf9-3ec0df6b95a4",
     "region": "eu-west-1",
-    "version": "1.22.2"
+    "version": "1.23.2"
   },
-  "decision_id": "ddac6aed-c55f-4672-b445-a04a1588dfd5",
+  "decision_id": "6d20ce77-b67e-44d5-9b69-0aafbf90fe61",
   "bundles": {
     "authz": {
       "revision": "rev-1"
@@ -17,9 +17,9 @@
   "nd_builtin_cache": {},
   "error": {
     "code": "eval_conflict_error",
-    "message": "rule data.http.example.authz.pick produced conflicting values:\n  1 at /policy/authz.rego:26\n  2 at /policy/authz.rego:28",
+    "message": "rule data.http.example.authz.pick produced conflicting values:\n  1 at /authz.rego:26\n  2 at /authz.rego:28",
     "location": {
-      "file": "/policy/authz.rego",
+      "file": "/authz.rego",
       "row": 28,
       "col": 1
     },
@@ -27,7 +27,7 @@
       {
         "query_id": 2,
         "location": {
-          "file": "/policy/authz.rego",
+          "file": "/authz.rego",
           "row": 28,
           "col": 14
         }
@@ -42,14 +42,14 @@
       }
     ]
   },
-  "requested_by": "127.0.0.1:51766",
-  "timestamp": "2026-11-07T10:29:09.695356727Z",
+  "requested_by": "127.0.0.1:53208",
+  "timestamp": "2026-12-14T23:29:18.32497171Z",
   "metrics": {
     "counter_server_query_cache_hit": 0,
-    "timer_rego_input_parse_ns": 46304,
-    "timer_rego_query_compile_ns": 60775,
-    "timer_rego_query_eval_ns": 74306,
-    "timer_server_handler_ns": 281314
+    "timer_rego_input_parse_ns": 95663,
+    "timer_rego_query_compile_ns": 63848,
+    "timer_rego_query_eval_ns": 85707,
+    "timer_server_handler_ns": 363669
   },
   "req_id": 6
 }

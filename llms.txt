@@ -1,6 +1,6 @@
 # opa
 
-> Open Policy Agent (OPA) v1.22.2 (LinkML)
+> Open Policy Agent (OPA) v1.23.2 (LinkML)
 
 ## Agent context
 

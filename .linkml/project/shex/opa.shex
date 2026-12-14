@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 1.22.4
+# version: 1.23.2
 BASE <https://w3id.org/lmodel/opa/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -794,7 +794,8 @@ linkml:Sparqlpath xsd:string
 }
 
 <OpaManifest> CLOSED {
-    (  $<OpaManifest_tes> (  <revision> @linkml:String ;
+    (  $<OpaManifest_tes> (  <generated> @linkml:Boolean ? ;
+          <revision> @linkml:String ;
           <file_rego_versions> @<OpaFileRegoVersion> * ;
           <metadata> @<OpaObject> ? ;
           <rego_version> @linkml:Integer ? ;

@@ -28,8 +28,8 @@ Open Policy Agent
 
 Open Policy Agent is published by the OPA Authors in
 https://github.com/open-policy-agent/opa under the Apache License, Version 2.0.
-This repository holds OPA's tree at the release v1.22.4 (commit
-ba39415db4b3c90cd68942a74b3cc2223ec2b23c), unchanged.
+This repository holds OPA's tree at the release v1.23.2 (commit
+9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568), unchanged.
 
 src/opa/schema/ models eight of OPA's JSON formats. scripts/opa_to_linkml.py writes it
 from OPA's files: the JSON Schemas v1/ir/plan.schema.json,

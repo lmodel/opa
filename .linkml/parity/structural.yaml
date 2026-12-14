@@ -72,6 +72,7 @@ differences:
     here: accepts
     cases:
       - null:file_rego_versions
+      - null:generated
       - null:metadata
       - null:rego_version
       - null:roots

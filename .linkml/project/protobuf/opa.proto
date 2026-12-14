@@ -1,7 +1,7 @@
 syntax = "proto3";
 package opa;
 // metamodel_version: 1.12.0
-// version: 1.22.4
+// version: 1.23.2
 // A union of the types it lists in `of`, or any value when it lists none.
 message OpaAnyType {
   // The argument's or result's name, on a named type.
@@ -867,18 +867,20 @@ message OpaMakeSetStmtBody {
 }
 // A bundle manifest. OPA's schema leaves the manifest open to other keys.
 message OpaManifest {
+  // Whether a tool generated the bundle's policies. OPA then parses them without source locations.
+  bool generated = 1;
   // The bundle's revision, a string the bundle's author chooses.
-  string revision = 1;
+  string revision = 2;
   // Rego versions for single files, which override `rego_version`.
-  repeated OpaFileRegoVersion file_rego_versions = 2;
+  repeated OpaFileRegoVersion file_rego_versions = 3;
   // Metadata the bundle's author adds.
-  OpaObject metadata = 3;
+  OpaObject metadata = 4;
   // The Rego version of the bundle's files: 0 for v0, 1 for v1.
-  int32 rego_version = 4;
+  int32 rego_version = 5;
   // The paths in the data tree the bundle owns. A bundle without the key owns the whole tree.
-  repeated string roots = 5;
+  repeated string roots = 6;
   // The Wasm modules the bundle holds, and the entrypoints they resolve.
-  repeated OpaWasmResolver wasm = 6;
+  repeated OpaWasmResolver wasm = 7;
 }
 // A statement of kind NopStmt, with its fields in `stmt`.
 message OpaNopStmt {

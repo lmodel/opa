@@ -427,6 +427,8 @@ export interface OpaAuthorizationInput {
  * A bundle manifest. OPA's schema leaves the manifest open to other keys.
  */
 export interface OpaManifest {
+    /** Whether a tool generated the bundle's policies. OPA then parses them without source locations. */
+    generated?: boolean,
     /** The bundle's revision, a string the bundle's author chooses. */
     revision: string,
     /** Rego versions for single files, which override `rego_version`. */
