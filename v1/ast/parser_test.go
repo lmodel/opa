@@ -61,6 +61,7 @@ func TestNumberTerms(t *testing.T) {
 		{"0", "0"},
 		{"100", "100"},
 		{"-1", "-1"},
+		{"-1000", "-1000"},
 		{"1e6", "1e6"},
 		{"1.1e6", "1.1e6"},
 		{"-1e-6", "-1e-6"},
@@ -90,6 +91,7 @@ func TestNumberTerms(t *testing.T) {
 				if !result.Equal(e) {
 					t.Errorf("Expected %v for %v but got: %v", e, tc.input, result)
 				}
+				assertLocationText(t, tc.input, result.Location)
 			}
 		})
 	}
@@ -4766,6 +4768,45 @@ func TestNotBraceByRegoVersion(t *testing.T) {
 	}
 }
 
+func TestNotBraceRefIsTermInV2(t *testing.T) {
+	// A `{...}` directly followed by a ref operator is a value being referenced,
+	// not a body, so it must parse the same everywhere `not` can appear.
+	exp := NewExpr(&Not{Body: NewBody(NewExpr(RefTerm(SetTerm(StringTerm("foo")), StringTerm("bar"))))})
+	expDot := NewExpr(&Not{Body: NewBody(NewExpr(RefTerm(SetTerm(StringTerm("foo")), StringTerm("a"))))})
+
+	tests := []struct {
+		note   string
+		module string
+		exp    *Expr
+	}{
+		{"brackets, one-liner", "package test\nimport rego.v1\np if not {\"foo\"}[\"bar\"]", exp},
+		{"brackets, body", "package test\nimport rego.v1\np if {\n\tnot {\"foo\"}[\"bar\"]\n}", exp},
+		{"dot", "package test\nimport rego.v1\np if not {\"foo\"}.a", expDot},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.note, func(t *testing.T) {
+			mod, err := ParseModuleWithOpts("test.rego", tc.module, ParserOptions{RegoVersion: RegoV2})
+			if err != nil {
+				t.Fatal("unexpected error:", err)
+			}
+			if act := mod.Rules[0].Body[0]; !act.Equal(tc.exp) {
+				t.Fatalf("expected %v but got %v", tc.exp, act)
+			}
+		})
+	}
+
+	t.Run("query", func(t *testing.T) {
+		q, err := ParseBodyWithOpts(`not {"foo"}["bar"]`, ParserOptions{RegoVersion: RegoV2})
+		if err != nil {
+			t.Fatal("unexpected error:", err)
+		}
+		if !q[0].Equal(exp) {
+			t.Fatalf("expected %v but got %v", exp, q[0])
+		}
+	})
+}
+
 func TestIsValidImportPath(t *testing.T) {
 	tests := []struct {
 		path     string
@@ -6907,6 +6948,9 @@ func TestRuleFromExprGeneratedBody(t *testing.T) {
 		`a[0] := 1`,
 		`a["foo"] = "bar"`,
 		`p.q.r := 1`,
+		`f(x) := 1`,
+		`f(x) = 1`,
+		`f(x) := x`,
 	}
 
 	mod := MustParseModule("package test")
@@ -6998,6 +7042,19 @@ func TestParseMultiValueRuleGeneratedBodyLocationText(t *testing.T) {
 
 	if text != `foo contains "bar"` {
 		t.Errorf("Expected rule location text to be %q but got %q", `foo contains "bar"`, text)
+	}
+}
+
+func TestParseFunctionWithoutBodyLocationText(t *testing.T) {
+	t.Parallel()
+
+	parsed, err := ParseModule("test.rego", "package test\n\nf(1, \"a\")\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	loc := parsed.Rules[0].Location
+	if text := string(loc.Text); text != `f(1, "a")` || loc.Row != 3 || loc.Col != 1 {
+		t.Errorf("expected the location of f(1, \"a\") at 3:1, got %q at %d:%d", text, loc.Row, loc.Col)
 	}
 }
 
@@ -7307,6 +7364,8 @@ f(x) if {
 } else = false if {
 	true
 }
+
+default d := false
 `
 
 	module := module(input)
@@ -7317,6 +7376,12 @@ f(x) if {
 		expectedRow  int
 		expectedText string
 	}{
+		{
+			note:         "default rule",
+			location:     module.Rules[3].Location,
+			expectedRow:  15,
+			expectedText: `default d := false`,
+		},
 		{
 			note:        "partial rule",
 			location:    module.Rules[0].Location,
@@ -10165,7 +10230,7 @@ func TestTemplateStringError(t *testing.T) {
 		{
 			note:     "empty template expression",
 			expr:     `$"{}"`,
-			expError: "rego_parse_error: invalid template-string expression",
+			expError: "rego_parse_error: empty template-string expression",
 		},
 		{
 			note:     "unification in template expression",
@@ -10208,6 +10273,36 @@ func TestTemplateStringError(t *testing.T) {
 			expr:     "$`{x}\"",
 			expError: "rego_parse_error: non-terminated string",
 		},
+		{
+			note:     "unterminated template expression",
+			expr:     `$"{x"`,
+			expError: "rego_parse_error: non-terminated string",
+		},
+		{
+			note:     "incomplete template expression",
+			expr:     `$"{x +}"`,
+			expError: "rego_parse_error: unexpected } token",
+		},
+		{
+			note:     "empty template expression in call argument",
+			expr:     `f($"{}")`,
+			expError: "rego_parse_error: empty template-string expression",
+		},
+		{
+			note:     "empty template expression in comprehension",
+			expr:     `[y | y := $"{}"]`,
+			expError: "rego_parse_error: empty template-string expression",
+		},
+		{
+			note:     "empty template expression in nested template string",
+			expr:     `$"a {$"{}"}"`,
+			expError: "rego_parse_error: empty template-string expression",
+		},
+		{
+			note:     "empty template expression after another expression",
+			expr:     `$"{input.b}: {}"`,
+			expError: "rego_parse_error: empty template-string expression",
+		},
 	}
 
 	for _, tc := range tests {
@@ -10219,6 +10314,15 @@ func TestTemplateStringError(t *testing.T) {
 
 			if !strings.Contains(err.Error(), tc.expError) {
 				t.Fatalf("Expected error to contain %q, but got: %v", tc.expError, err)
+			}
+
+			// One mistake in a template string must be reported once, both
+			// standalone and as the value of a rule.
+			for _, src := range []string{tc.expr, "package p\n\nx := " + tc.expr + "\n"} {
+				_, _, err := ParseStatements("", src)
+				if errs, ok := err.(Errors); !ok || len(errs) != 1 {
+					t.Fatalf("Expected exactly one error for %q, got: %v", src, err)
+				}
 			}
 		})
 	}

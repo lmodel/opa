@@ -24,6 +24,7 @@ func TestFormatNilLocation(t *testing.T) {
 		note        string
 		regoVersion ast.RegoVersion
 		rule        string
+		module      string // parsed without locations, instead of rule
 		exp         string
 	}{
 		{
@@ -41,14 +42,27 @@ func TestFormatNilLocation(t *testing.T) {
 			exp: `r := y if y = "foo"
 `,
 		},
+		{
+			// Without locations, comments have no place to go.
+			note:        "module without locations",
+			regoVersion: ast.RegoV1,
+			module:      "package test\n\n# METADATA\n# title: p\np := rego.metadata.rule()\n\nq := 1 # q\n",
+			exp:         "package test\n\np := rego.metadata.rule()\n\nq := 1\n",
+		},
 	}
 
 	for _, tc := range tests {
 		t.Run(tc.note, func(t *testing.T) {
-			rule := ast.MustParseRuleWithOpts(tc.rule, ast.ParserOptions{RegoVersion: tc.regoVersion})
-			rule.Head.Location = nil
+			var x any
+			if tc.module != "" {
+				x = ast.MustParseModuleWithOpts(tc.module, ast.ParserOptions{RegoVersion: tc.regoVersion, DropLocations: true})
+			} else {
+				rule := ast.MustParseRuleWithOpts(tc.rule, ast.ParserOptions{RegoVersion: tc.regoVersion})
+				rule.Head.Location = nil
+				x = rule
+			}
 
-			bs, err := AstWithOpts(rule, Opts{RegoVersion: tc.regoVersion})
+			bs, err := AstWithOpts(x, Opts{RegoVersion: tc.regoVersion})
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -99,6 +113,101 @@ func TestFormatSourceError(t *testing.T) {
 
 	if !strings.HasPrefix(err.Error(), exp) {
 		t.Fatalf("Expected error message '%s', got '%s'", exp, err.Error())
+	}
+}
+
+func TestFormatPreservesNestedComparisonGrouping(t *testing.T) {
+	type groupingCase struct {
+		name    string
+		policy  string
+		want    string
+		comment string
+	}
+	cases := []groupingCase{
+		{name: "both comparison operands", policy: `out := (input.a == 1) == (input.b == 2)`},
+		{name: "left comparison", policy: `out := (input.a == 1) == true`},
+		{name: "right comparison", policy: `out := true == (input.a == 1)`},
+		{name: "mixed comparisons", policy: `out := (input.a != 1) == (input.b < 2)`},
+		{name: "remaining comparisons", policy: `out := (input.a <= 1) != (input.b >= 2)`},
+		{name: "three levels", policy: `out := ((input.a == 1) == true) != false`},
+		{name: "left membership", policy: `out := (input.a in {"x"}) == false`},
+		{name: "right membership", policy: `out := false == (input.a in {"x"})`},
+		{name: "comparison inside membership", policy: `out := (input.a == "x") in {true}`},
+		{name: "ordinary comparison", policy: `out := input.a == "x"`, want: `out := input.a == "x"`},
+		{name: "standalone membership", policy: `out := input.a in {"x"}`, want: `out := input.a in {"x"}`},
+		{name: "unification with comparison", policy: `allow if { out = input.a == 1 }`, want: `out = input.a == 1`},
+		{name: "unification with membership", policy: `allow if { out = input.a in {1} }`, want: `out = input.a in {1}`},
+		{name: "unification with parenthesized comparison", policy: `allow if { out = (input.a == 1) }`, want: `out = input.a == 1`},
+		{name: "assignment with membership", policy: `out := input.a in {1}`, want: `out := input.a in {1}`},
+		// These two cases reproduce the changed body and head from issue #9407.
+		{name: "reported body", policy: `r := {"verdict": "vetoed"}
+entry := ["POST"]
+body if {
+	(r.verdict == "permitted") == (entry[0] == "GET")
+}`},
+		{name: "reported head", policy: `profile := "bb-block"
+head := (profile in {"default", "bb-public"}) == false`},
+		{name: "nested membership", policy: `out := 1 in ({1, 2} == {1, 2})`},
+		{name: "commented operand", policy: `out := (1 == # keep this comment
+	1) == true`, comment: "# keep this comment"},
+	}
+	for _, op := range []string{"==", "!=", "<", "<=", ">", ">="} {
+		nested := "input.a " + op + " 1"
+		cases = append(cases,
+			groupingCase{name: op + " nested left", policy: "out := (" + nested + ") == true"},
+			groupingCase{name: op + " nested right", policy: "out := true == (" + nested + ")"},
+		)
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			source := []byte("package p\n\n" + tc.policy + "\n")
+			parserOpts := ast.ParserOptions{RegoVersion: ast.RegoV1}
+			formatOpts := Opts{RegoVersion: ast.RegoV1}
+			original, err := ast.ParseModuleWithOpts("p.rego", string(source), parserOpts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			formatted, err := SourceWithOpts("p.rego", source, formatOpts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			reparsed, err := ast.ParseModuleWithOpts("p.rego", string(formatted), parserOpts)
+			if err != nil {
+				t.Fatalf("formatted policy does not parse: %v\n%s", err, formatted)
+			}
+			if !original.Equal(reparsed) {
+				t.Fatalf("formatting changed the AST:\nsource:\n%s\nformatted:\n%s", source, formatted)
+			}
+			if tc.want != "" && !strings.Contains(string(formatted), tc.want) {
+				t.Fatalf("expected %q in formatted policy:\n%s", tc.want, formatted)
+			}
+			if tc.comment != "" && strings.Count(string(formatted), tc.comment) != 1 {
+				t.Fatalf("expected comment exactly once in formatted policy:\n%s", formatted)
+			}
+			again, err := SourceWithOpts("p.rego", formatted, formatOpts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !bytes.Equal(formatted, again) {
+				t.Fatalf("formatting is not idempotent:\nfirst:\n%s\nsecond:\n%s", formatted, again)
+			}
+		})
+	}
+}
+
+func TestFormatAssignedResultWithNestedComparisons(t *testing.T) {
+	left := ast.Equal.Call(ast.RefTerm(ast.VarTerm("input"), ast.StringTerm("a")), ast.IntNumberTerm(1))
+	right := ast.Equal.Call(ast.RefTerm(ast.VarTerm("input"), ast.StringTerm("b")), ast.IntNumberTerm(2))
+	expr := ast.Equal.Expr(left, right, ast.VarTerm("out"))
+
+	formatted, err := AstWithOpts(expr, Opts{RegoVersion: ast.RegoV1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	const want = "out = (input.a == 1) == (input.b == 2)"
+	if string(formatted) != want {
+		t.Fatalf("expected %q, got %q", want, formatted)
 	}
 }
 

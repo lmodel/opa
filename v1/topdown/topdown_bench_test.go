@@ -550,7 +550,6 @@ func generatePartialEvalBenchmarkData(numRoles int) map[string]any {
 }
 
 func generatePartialEvalBenchmarkInput(numRoles int) *ast.Term {
-
 	tmpl, err := template.New("Test").Parse(`{
 		"operation": "operation-{{ . }}",
 		"resource": "resource-{{ . }}",
@@ -571,11 +570,10 @@ func generatePartialEvalBenchmarkInput(numRoles int) *ast.Term {
 	return ast.MustParseTerm(buf.String())
 }
 
-// BenchmarkWalk/100-16         	  319608	      3388 ns/op	    7862 B/op	      66 allocs/op
-// BenchmarkWalk/1000-16        	   49064	     25721 ns/op	   53824 B/op	    1043 allocs/op
-// BenchmarkWalk/2000-16        	   16743	     72156 ns/op	  114898 B/op	    3043 allocs/op
-// BenchmarkWalk/3000-16        	   10000	    115028 ns/op	  175968 B/op	    5043 allocs/op
-
+// BenchmarkWalk/100-16         	  383415	      3118 ns/op	    7526 B/op	      55 allocs/op
+// BenchmarkWalk/1000-16        	   50845	     23604 ns/op	   51928 B/op	     542 allocs/op
+// BenchmarkWalk/2000-16        	   19908	     60316 ns/op	  109059 B/op	    1542 allocs/op
+// BenchmarkWalk/3000-16        	   12272	     97774 ns/op	  166188 B/op	    2542 allocs/op
 func BenchmarkWalk(b *testing.B) {
 	sizes := []int{100, 1000, 2000, 3000}
 
@@ -597,9 +595,11 @@ func BenchmarkWalk(b *testing.B) {
 					WithCompiler(compiler).
 					WithTransaction(txn)
 
+				exp := ast.IntNumberTerm(n - 1)
+
 				for b.Loop() {
 					rs, err := q.Run(ctx)
-					if err != nil || len(rs) != 1 || !rs[0][ast.Var("x")].Equal(ast.IntNumberTerm(n-1)) {
+					if err != nil || len(rs) != 1 || !rs[0][ast.Var("x")].Equal(exp) {
 						b.Fatal("Unexpected result:", rs, "err:", err)
 					}
 				}
@@ -700,6 +700,44 @@ func BenchmarkComprehensionIndexing(b *testing.B) {
 						b.Fatal(err)
 					}
 
+				}
+			})
+		}
+	}
+}
+
+func BenchmarkPartialObjectRule(b *testing.B) {
+	ctx := b.Context()
+	module := `package test
+
+	p[k] := v if { some k, v in data.items }
+	objects[k] := {"v": v} if { some k, v in data.items }`
+
+	for _, rule := range []string{"p", "objects"} {
+		for _, n := range []int{100, 1000, 4000} {
+			b.Run(fmt.Sprintf("%s_%d", rule, n), func(b *testing.B) {
+				items := make(map[string]any, n)
+				for i := range n {
+					items[fmt.Sprintf("k%d", i)] = i
+				}
+				store := inmem.NewFromObject(map[string]any{"items": items})
+				compiler := ast.MustCompileModules(map[string]string{"test.rego": module})
+				query, err := compiler.QueryCompiler().Compile(ast.MustParseBody("x = data.test." + rule))
+				if err != nil {
+					b.Fatal(err)
+				}
+				b.ReportAllocs()
+				for b.Loop() {
+					err = storage.Txn(ctx, store, storage.TransactionParams{}, func(txn storage.Transaction) error {
+						rs, err := NewQuery(query).WithStore(store).WithCompiler(compiler).WithTransaction(txn).Run(ctx)
+						if err != nil || len(rs) != 1 {
+							b.Fatal("Unexpected result:", rs, "err:", err)
+						}
+						return nil
+					})
+					if err != nil {
+						b.Fatal(err)
+					}
 				}
 			})
 		}

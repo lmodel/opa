@@ -255,6 +255,63 @@ func TestBuiltinAnyAffixMatchMatchesBruteForce(t *testing.T) {
 	}
 }
 
+// The compliance cases cannot check results which are invalid UTF-8.
+func TestBuiltinReplaceBytes(t *testing.T) {
+	for _, tc := range []struct{ s, old, n, want string }{
+		{"aé", "", "-", "-a-\xc3-\xa9-"},
+		{"\xffa\xff", "a", "_", "\xff_\xff"},
+		{"\xff\xfe", "\xff", "x", "x\xfe"},
+	} {
+		var result *ast.Term
+		operands := []*ast.Term{ast.StringTerm(tc.s), ast.StringTerm(tc.old), ast.StringTerm(tc.n)}
+		err := builtinReplace(BuiltinContext{}, operands, func(term *ast.Term) error {
+			result = term
+			return nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := string(result.Value.(ast.String)); got != tc.want {
+			t.Errorf("replace(%q, %q, %q): got %q, want %q", tc.s, tc.old, tc.n, got, tc.want)
+		}
+	}
+}
+
+func TestBuiltinReplaceCancelled(t *testing.T) {
+	for _, old := range []string{"/", ""} {
+		c := NewCancel()
+		c.Cancel()
+
+		operands := []*ast.Term{ast.StringTerm("a/b/c"), ast.StringTerm(old), ast.StringTerm("_")}
+		err := builtinReplace(BuiltinContext{Cancel: c}, operands, func(*ast.Term) error { return nil })
+
+		if _, ok := errors.AsType[Halt](err); !ok {
+			t.Errorf("replace(%q): expected a Halt error, got %v", old, err)
+		}
+	}
+}
+
+func TestBuiltinReplaceNCancelled(t *testing.T) {
+	for _, pairs := range [][]string{{"/", "_"}, {"/", "_", "b", "x"}} {
+		c := NewCancel()
+		c.Cancel()
+
+		err := builtinReplaceN(BuiltinContext{Cancel: c}, replaceNOperands("a/b/c", pairs), func(*ast.Term) error { return nil })
+
+		if _, ok := errors.AsType[Halt](err); !ok {
+			t.Errorf("replace_n(%q): expected a Halt error, got %v", pairs, err)
+		}
+	}
+}
+
+func replaceNOperands(s string, pairs []string) []*ast.Term {
+	items := make([][2]*ast.Term, 0, len(pairs)/2)
+	for i := 0; i < len(pairs); i += 2 {
+		items = append(items, [2]*ast.Term{ast.StringTerm(pairs[i]), ast.StringTerm(pairs[i+1])})
+	}
+	return []*ast.Term{ast.ObjectTerm(items...), ast.StringTerm(s)}
+}
+
 func TestBuiltinReverse(t *testing.T) {
 	long := strings.Repeat("ab\xffé", 100) // past the 255-byte stack buffer
 	tests := []struct {

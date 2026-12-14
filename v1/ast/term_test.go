@@ -946,6 +946,48 @@ func TestSetOperations(t *testing.T) {
 	}
 }
 
+func TestSetInternedEmptyImmutable(t *testing.T) {
+	s := MustParseTerm(`{1,2,3}`).Value.(Set)
+
+	// Diff of a set with itself yields the shared interned empty set.
+	empty := s.Diff(s)
+	if empty.Len() != 0 {
+		t.Fatalf("expected empty set from Diff, got %v", empty)
+	}
+	if Value(empty) != InternedEmptySetValue {
+		t.Fatalf("expected Diff to return the interned empty set singleton")
+	}
+
+	// Mutating the shared singleton must fail loudly rather than corrupt it.
+	assertSetMutationPanics(t, empty)
+
+	// A separately obtained empty result is still empty, proving the attempted
+	// mutation did not leak into the process-wide singleton.
+	other := MustParseTerm(`{4,5}`).Value.(Set)
+	stillEmpty := other.Diff(other)
+	if stillEmpty.Len() != 0 {
+		t.Fatalf("interned empty set was corrupted, got %v", stillEmpty)
+	}
+
+	// The exported interned values guard mutation directly as well.
+	assertSetMutationPanics(t, InternedEmptySetValue.(Set))
+	assertSetMutationPanics(t, InternedEmptySet.Value.(Set))
+}
+
+func assertSetMutationPanics(t *testing.T, s Set) {
+	t.Helper()
+	defer func() {
+		r := recover()
+		if r == nil {
+			t.Fatalf("expected mutating the interned empty set to panic")
+		}
+		if msg, ok := r.(string); !ok || !strings.Contains(msg, "interned set") {
+			t.Fatalf("unexpected panic value: %v", r)
+		}
+	}()
+	s.Add(StringTerm("admin"))
+}
+
 func TestSetCopy(t *testing.T) {
 	orig := MustParseTerm("{1,2,3}")
 	cpy := orig.Copy()
@@ -1584,6 +1626,42 @@ func TestLazyObjectFindCache(t *testing.T) {
 	if ld.cache["e"].Compare(String("f")) != 0 {
 		t.Errorf("expected cache of intermediate lazyObj to be populated with type-converted intermediate value, got %v",
 			ld.cache["e"])
+	}
+}
+
+// TestLazyObjectFindMissing covers asking for a path that is not there: nothing
+// on the way is converted or cached, whether the way is still native or cached.
+func TestLazyObjectFindMissing(t *testing.T) {
+	x := LazyObject(map[string]any{"a": map[string]any{"b": map[string]any{"c": true}}})
+	missing := []Ref{
+		{StringTerm("a"), StringTerm("x")},
+		{StringTerm("a"), StringTerm("b"), StringTerm("x")},
+		{StringTerm("x"), StringTerm("b")},
+		{StringTerm("a"), IntNumberTerm(1)},
+	}
+
+	findNone := func() {
+		for _, path := range missing {
+			if _, err := x.Find(path); err == nil {
+				t.Fatalf("expected %v not to be found", path)
+			}
+		}
+	}
+
+	if allocs := testing.AllocsPerRun(10, findNone); allocs != 0 {
+		t.Errorf("expected no allocations, got %v", allocs)
+	}
+	if c := x.(*lazyObj).cache; len(c) != 0 {
+		t.Errorf("expected nothing cached, got %v", c)
+	}
+
+	v, err := x.Find(Ref{StringTerm("a"), StringTerm("b"), StringTerm("c")})
+	if err != nil || v.Compare(Boolean(true)) != 0 {
+		t.Fatalf("expected true, got %v, %v", v, err)
+	}
+	// a and b are cached now, so the way is through cached lazy objects.
+	if allocs := testing.AllocsPerRun(10, findNone); allocs != 0 {
+		t.Errorf("expected no allocations through the cache, got %v", allocs)
 	}
 }
 
