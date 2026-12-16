@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 
 - **`OpaManifest` has the optional boolean `generated`, which OPA v1.23.0 added to the bundle manifest, and the adapt copy renames it `openpolicyagent_generated`, since LOKF defines `generated` with another meaning.**
