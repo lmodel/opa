@@ -27,6 +27,9 @@
          "@type": "xsd:integer",
          "@id": "file"
       },
+      "generated": {
+         "@id": "generated"
+      },
       "of": {
          "@type": "@id",
          "@id": "of"
@@ -813,7 +816,13 @@
          }
       },
       "OpaManifest": {
-         "@id": "OpaManifest"
+         "@id": "OpaManifest",
+         "@context": {
+            "generated": {
+               "@id": "generated",
+               "@type": "xsd:boolean"
+            }
+         }
       },
       "OpaNopStmt": {
          "@id": "OpaNopStmt"

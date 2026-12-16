@@ -2,7 +2,7 @@
 # Schema: opa
 #
 # id: https://w3id.org/lmodel/opa
-# description: A LinkML model of eight of the JSON formats Open Policy Agent defines: the IR plan, the bundle manifest, the authorization policy input, the capabilities document, the built-in function metadata, the version index, the decision log event and the status report. Each module renders one format and keeps OPA's keys, so the schema checks a document OPA writes as it is, with no key renamed. The lokf adapt copy renames seven keys LOKF defines with another meaning.
+# description: A LinkML model of eight of the JSON formats Open Policy Agent defines: the IR plan, the bundle manifest, the authorization policy input, the capabilities document, the built-in function metadata, the version index, the decision log event and the status report. Each module renders one format and keeps OPA's keys, so the schema checks a document OPA writes as it is, with no key renamed. The lokf adapt copy renames eight keys LOKF defines with another meaning.
 # license: Apache-2.0
 
 import dataclasses
@@ -59,7 +59,7 @@ from linkml_runtime.linkml_model.types import Boolean, Datetime, Integer, String
 from linkml_runtime.utils.metamodelcore import Bool, XSDDateTime
 
 metamodel_version = "1.12.0"
-version = "1.22.4"
+version = "1.23.2"
 
 # Namespaces
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
@@ -1009,6 +1009,7 @@ class OpaManifest(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = OPENPOLICYAGENT.OpaManifest
 
     revision: str = None
+    generated: Optional[Union[bool, Bool]] = None
     file_rego_versions: Optional[Union[dict[Union[str, OpaFileRegoVersionPath], Union[dict, "OpaFileRegoVersion"]], list[Union[dict, "OpaFileRegoVersion"]]]] = empty_dict()
     metadata: Optional[Union[dict, OpaObject]] = None
     rego_version: Optional[int] = None
@@ -1020,6 +1021,9 @@ class OpaManifest(YAMLRoot):
             self.MissingRequiredField("revision")
         if not isinstance(self.revision, str):
             self.revision = str(self.revision)
+
+        if self.generated is not None and not isinstance(self.generated, Bool):
+            self.generated = Bool(self.generated)
 
         self._normalize_inlined_as_dict(slot_name="file_rego_versions", slot_type=OpaFileRegoVersion, key_name="path", keyed=True)
 
@@ -4183,6 +4187,9 @@ class slots:
 slots.body = Slot(uri=OPENPOLICYAGENT.body, name="body", curie=OPENPOLICYAGENT.curie('body'),
                    model_uri=OPENPOLICYAGENT.body, domain=None, range=Optional[str])
 
+slots.generated = Slot(uri=OPENPOLICYAGENT.generated, name="generated", curie=OPENPOLICYAGENT.curie('generated'),
+                   model_uri=OPENPOLICYAGENT.generated, domain=None, range=Optional[str])
+
 slots.revision = Slot(uri=OPENPOLICYAGENT.revision, name="revision", curie=OPENPOLICYAGENT.curie('revision'),
                    model_uri=OPENPOLICYAGENT.revision, domain=None, range=Optional[str])
 
@@ -4932,6 +4939,9 @@ slots.OpaImplementationSupport_version = Slot(uri=OPENPOLICYAGENT.version, name=
 
 slots.OpaAuthorizationInput_body = Slot(uri=OPENPOLICYAGENT.body, name="OpaAuthorizationInput_body", curie=OPENPOLICYAGENT.curie('body'),
                    model_uri=OPENPOLICYAGENT.OpaAuthorizationInput_body, domain=OpaAuthorizationInput, range=Optional[Union[dict, OpaValue]])
+
+slots.OpaManifest_generated = Slot(uri=OPENPOLICYAGENT.generated, name="OpaManifest_generated", curie=OPENPOLICYAGENT.curie('generated'),
+                   model_uri=OPENPOLICYAGENT.OpaManifest_generated, domain=OpaManifest, range=Optional[Union[bool, Bool]])
 
 slots.OpaManifest_revision = Slot(uri=OPENPOLICYAGENT.revision, name="OpaManifest_revision", curie=OPENPOLICYAGENT.curie('revision'),
                    model_uri=OPENPOLICYAGENT.OpaManifest_revision, domain=OpaManifest, range=str)

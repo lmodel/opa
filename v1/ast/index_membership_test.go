@@ -148,8 +148,13 @@ func TestBaseDocEqIndexCollectionKeyShapes(t *testing.T) {
 			indexed: true,
 		},
 		{
-			note:    "key contains a variable",
+			note:    "key is an element of a collection",
 			cond:    "data.groups.devs.members[input.subject[i]]",
+			indexed: true,
+		},
+		{
+			note:    "key is an element of a collection in a collection",
+			cond:    "data.groups.devs.members[input.subject[i].ids[j]]",
 			indexed: false,
 		},
 		{
@@ -399,39 +404,118 @@ allow contains "b" if {
 	}
 }
 
-// TestBaseDocEqIndexCollectionInAlternative guards the soundness of recording a
-// collection: one that only an `or` operand reads does not have to hold for the
-// rule to match. Operands are indexed into a scratch of their own, whose
-// collections Build does not read, so nothing is recorded and no answer is lost --
-// at the price of the rule staying a candidate for a subject in neither group.
+// TestBaseDocEqIndexCollectionInAlternative guards the soundness of carrying a
+// lookup out of an `and`/`or` operand: one that only some `or` operands read does
+// not have to hold for the rule to match.
 func TestBaseDocEqIndexCollectionInAlternative(t *testing.T) {
-	const module = `package test
-
-import future.keywords.or
-
-allow contains "yes" if {
-	{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}
-}`
-
 	data := MustParseTerm(`{"groups": {"g0": {"members": {"u0": true}}, "g1": {"members": {"u1": true}}}}`)
 
-	for _, subject := range []string{"u0", "u1", "u2"} {
-		t.Run(subject, func(t *testing.T) {
+	for _, tc := range []struct {
+		note    string
+		cond    string
+		input   string
+		data    string // replaces the groups above
+		unknown string
+		expect  int
+	}{
+		{
+			note:   "or: in the first group",
+			cond:   "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u0"}`,
+			expect: 1,
+		},
+		{
+			note:   "or: in the second group",
+			cond:   "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u1"}`,
+			expect: 1,
+		},
+		{
+			note:   "or: one group missing, the other holds",
+			cond:   "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u1"}`,
+			data:   `{"groups": {"g1": {"members": {"u1": true}}}}`,
+			expect: 1,
+		},
+		{
+			note:    "or: an unknown collection keeps the rule",
+			cond:    "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}",
+			input:   `{"subject": "u2"}`,
+			unknown: "data.groups",
+			expect:  1,
+		},
+		{
+			note:   "or: in neither group",
+			cond:   "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u2"}`,
+			expect: 0,
+		},
+		{
+			note:   "or: another key in the other operand",
+			cond:   "{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.other]}",
+			input:  `{"subject": "u2", "other": "u2"}`,
+			expect: 1,
+		},
+		{
+			// Neither operand holds, but the rule is not indexed on either.
+			note:   "or: no lookup in the other operand",
+			cond:   "{data.groups.g0.members[input.subject]} or {input.admin == true}",
+			input:  `{"subject": "u2", "admin": false}`,
+			expect: 1,
+		},
+		{
+			note:   "or: a check of the same key in the other operand",
+			cond:   `{data.groups.g0.members[input.subject]} or {input.subject == "a"}`,
+			input:  `{"subject": "u2"}`,
+			expect: 1,
+		},
+		{
+			note:   "or: a lookup in every operand, and more in one",
+			cond:   "{data.groups.g0.members[input.subject]; data.groups.g1.members[input.other]} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u2", "other": "u1"}`,
+			expect: 0,
+		},
+		{
+			note:   "and: in the group",
+			cond:   "{data.groups.g0.members[input.subject]} and {input.x == 1}",
+			input:  `{"subject": "u0", "x": 1}`,
+			expect: 1,
+		},
+		{
+			note:   "and: not in the group",
+			cond:   "{data.groups.g0.members[input.subject]} and {input.x == 1}",
+			input:  `{"subject": "u2", "x": 1}`,
+			expect: 0,
+		},
+		{
+			note:   "or nested in an or",
+			cond:   "{{data.groups.g0.members[input.subject]} or {data.groups.g1.members[input.subject]}} or {data.groups.g1.members[input.subject]}",
+			input:  `{"subject": "u2"}`,
+			expect: 0,
+		},
+	} {
+		t.Run(tc.note, func(t *testing.T) {
+			module := "package test\n\nimport future.keywords.and\nimport future.keywords.or\n\nallow contains \"yes\" if {\n\t" + tc.cond + "\n}"
+
 			c := NewCompiler()
 			c.Compile(map[string]*Module{"test.rego": MustParseModule(module)})
 			if c.Failed() {
 				t.Fatal(c.Errors)
 			}
 
-			res, err := c.RuleIndex(MustParseRef("data.test.allow")).Lookup(testResolver{
-				input: MustParseTerm(fmt.Sprintf(`{"subject": %q}`, subject)),
-				data:  data,
-			})
+			resolver := testResolver{input: MustParseTerm(tc.input), data: data}
+			if tc.data != "" {
+				resolver.data = MustParseTerm(tc.data)
+			}
+			if tc.unknown != "" {
+				resolver.unknownRefs = NewSet(NewTerm(MustParseRef(tc.unknown)))
+			}
+			res, err := c.RuleIndex(MustParseRef("data.test.allow")).Lookup(resolver)
 			if err != nil {
 				t.Fatal(err)
 			}
-			if len(res.Rules) != 1 {
-				t.Errorf("expected the rule to stay a candidate, got %d", len(res.Rules))
+			if len(res.Rules) != tc.expect {
+				t.Errorf("expected %d candidates, got %d", tc.expect, len(res.Rules))
 			}
 		})
 	}
@@ -476,7 +560,8 @@ func TestBaseDocEqIndexCollectionEarlyExit(t *testing.T) {
 			var sb strings.Builder
 			sb.WriteString("package test\n\n")
 			for i := range n {
-				sb.WriteString(strings.ReplaceAll(tc.head, "IDX", strconv.Itoa(i)) + "\n")
+				sb.WriteString(strings.ReplaceAll(tc.head, "IDX", strconv.Itoa(i)))
+				sb.WriteByte('\n')
 				fmt.Fprintf(&sb, "\tdata.groups.g%d.members[input.subject]\n}\n\n", i)
 			}
 
@@ -560,5 +645,120 @@ func BenchmarkLookupCollectionMembership(b *testing.B) {
 			}
 			b.ReportMetric(candidates, "candidates")
 		})
+	}
+}
+
+// TestBaseDocEqIndexCollectionLazy covers base data as a store hands it out,
+// unconverted: it has to answer as the converted data does.
+func TestBaseDocEqIndexCollectionLazy(t *testing.T) {
+	const module = `package test
+
+allow contains "devs" if data.groups.devs.members[input.subject]
+
+allow contains "ops" if data.groups.ops.members[input.subject]
+
+allow contains "listed" if data.groups.listed.members[input.subject]`
+
+	native := func() map[string]any {
+		return map[string]any{"groups": map[string]any{
+			"devs":   map[string]any{"members": map[string]any{"alice": true}},
+			"ops":    map[string]any{"members": map[string]any{"bob": true}},
+			"listed": map[string]any{"members": []any{"carol"}},
+		}}
+	}
+
+	for _, tc := range []struct {
+		note    string
+		subject string
+		prepare func(Object)
+		expect  int
+	}{
+		{note: "in an object", subject: `"alice"`, expect: 2}, // devs, and listed is an array
+		{note: "in none", subject: `"dave"`, expect: 1},
+		{note: "a key that is not a string", subject: `1`, expect: 1},
+		{
+			note:    "part of the path converted already",
+			subject: `"bob"`,
+			prepare: func(data Object) {
+				groups, _ := data.Find(Ref{StringTerm("groups")})
+				groups.(Object).Foreach(func(*Term, *Term) {})
+			},
+			expect: 2,
+		},
+	} {
+		t.Run(tc.note, func(t *testing.T) {
+			c := NewCompiler()
+			c.Compile(map[string]*Module{"test.rego": MustParseModule(module)})
+			if c.Failed() {
+				t.Fatal(c.Errors)
+			}
+
+			data := LazyObject(native())
+			if tc.prepare != nil {
+				tc.prepare(data)
+			}
+
+			res, err := c.RuleIndex(MustParseRef("data.test.allow")).Lookup(testResolver{
+				input: MustParseTerm(`{"subject": ` + tc.subject + `}`),
+				data:  NewTerm(data),
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(res.Rules) != tc.expect {
+				t.Errorf("expected %d candidates, got %d: %v", tc.expect, len(res.Rules), res.Rules)
+			}
+		})
+	}
+}
+
+func TestInCollectionLazyDoesNotAllocate(t *testing.T) {
+	var resolver ValueResolver = testResolver{data: NewTerm(LazyObject(map[string]any{"groups": map[string]any{
+		"devs": map[string]any{"members": map[string]any{"alice": true}},
+		"ops":  map[string]any{"members": map[string]any{"bob": true}},
+	}}))}
+	devs, ops := MustParseRef("data.groups.devs.members"), MustParseRef("data.groups.ops.members")
+	bob := StringTerm("bob")
+
+	var cache resolveCache
+	allocs := testing.AllocsPerRun(100, func() {
+		if in, err := inCollection(resolver, &cache, devs, bob); err != nil || in {
+			t.Fatalf("expected bob not in devs, got %v, %v", in, err)
+		}
+		if in, err := inCollection(resolver, &cache, ops, bob); err != nil || !in {
+			t.Fatalf("expected bob in ops, got %v, %v", in, err)
+		}
+	})
+	if allocs != 0 {
+		t.Errorf("expected no allocations, got %v", allocs)
+	}
+
+	// A whole lookup through such checks allocates the key's term, once, and
+	// nothing per candidate: in particular, the cache gather keeps has to stay
+	// on its stack. The lookup's scratch comes from pools, which the race
+	// detector drops from.
+	if raceEnabled {
+		t.Skip("allocation count of a lookup does not hold under -race")
+	}
+	c := NewCompiler()
+	c.Compile(map[string]*Module{"test.rego": MustParseModule(`package test
+
+allow contains "devs" if data.groups.devs.members[input.subject]
+
+allow contains "ops" if data.groups.ops.members[input.subject]`)})
+	if c.Failed() {
+		t.Fatal(c.Errors)
+	}
+	index := c.RuleIndex(MustParseRef("data.test.allow"))
+	resolver = testResolver{input: MustParseTerm(`{"subject": "bob"}`), data: resolver.(testResolver).data}
+	allocs = testing.AllocsPerRun(100, func() {
+		res, err := index.Lookup(resolver)
+		if err != nil || len(res.Rules) != 1 {
+			t.Fatalf("expected one candidate, got %v, %v", res, err)
+		}
+		IndexResultPool.Put(res)
+	})
+	if allocs > 2 {
+		t.Errorf("expected a lookup to allocate at most twice, got %v", allocs)
 	}
 }

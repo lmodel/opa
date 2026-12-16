@@ -8,19 +8,19 @@ description: >-
   bundle manifest, the authorization policy input, the capabilities document, the built-in
   function metadata, the version index, the decision log event and the status report. Each
   module renders one format and keeps OPA's keys, so the schema checks a document OPA writes
-  as it is, with no key renamed. The lokf adapt copy renames seven keys LOKF defines with
+  as it is, with no key renamed. The lokf adapt copy renames eight keys LOKF defines with
   another meaning.
-version: 1.22.4
+version: 1.23.2
 source: >-
-  https://github.com/open-policy-agent/opa/tree/ba39415db4b3c90cd68942a74b3cc2223ec2b23c
+  https://github.com/open-policy-agent/opa/tree/9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568
 license: Apache-2.0
 see_also:
   - https://lmodel.github.io/opa
   - https://www.openpolicyagent.org/docs
 annotations:
-  upstream_tag: v1.22.4
-  upstream_commit: ba39415db4b3c90cd68942a74b3cc2223ec2b23c
-  upstream_release_date: '2026-11-05'
+  upstream_tag: v1.23.2
+  upstream_commit: 9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568
+  upstream_release_date: '2026-12-09'
   upstream_license: Apache-2.0
 prefixes:
   openpolicyagent: https://w3id.org/lmodel/opa/

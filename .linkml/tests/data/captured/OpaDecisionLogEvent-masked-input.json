@@ -1,10 +1,10 @@
 {
   "labels": {
-    "id": "0e82b58c-d645-408e-9117-82be944ae3b4",
+    "id": "aac915be-0ba6-4bd7-bcf9-3ec0df6b95a4",
     "region": "eu-west-1",
-    "version": "1.22.2"
+    "version": "1.23.2"
   },
-  "decision_id": "8736184e-3107-48db-b793-8834dbc4ae52",
+  "decision_id": "b5b0bc86-fca0-4e2c-9ab2-88197070b035",
   "bundles": {
     "authz": {
       "revision": "rev-1"
@@ -24,15 +24,15 @@
   "masked": [
     "/input/token"
   ],
-  "requested_by": "127.0.0.1:51752",
-  "timestamp": "2026-11-07T10:29:09.693443448Z",
+  "requested_by": "127.0.0.1:53188",
+  "timestamp": "2026-12-14T23:29:18.322738222Z",
   "metrics": {
     "counter_server_query_cache_hit": 0,
-    "timer_rego_external_resolve_ns": 247,
-    "timer_rego_input_parse_ns": 81599,
-    "timer_rego_query_compile_ns": 62363,
-    "timer_rego_query_eval_ns": 73173,
-    "timer_server_handler_ns": 315602
+    "timer_rego_external_resolve_ns": 312,
+    "timer_rego_input_parse_ns": 104848,
+    "timer_rego_query_compile_ns": 76310,
+    "timer_rego_query_eval_ns": 100386,
+    "timer_server_handler_ns": 397913
   },
   "req_id": 4,
   "rule_labels": [

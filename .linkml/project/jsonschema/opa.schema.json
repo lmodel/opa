@@ -3465,6 +3465,13 @@
                         "null"
                     ]
                 },
+                "generated": {
+                    "description": "Whether a tool generated the bundle's policies. OPA then parses them without source locations.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "metadata": {
                     "anyOf": [
                         {
@@ -5381,5 +5388,5 @@
     },
     "title": "opa",
     "type": "object",
-    "version": "1.22.4"
+    "version": "1.23.2"
 }

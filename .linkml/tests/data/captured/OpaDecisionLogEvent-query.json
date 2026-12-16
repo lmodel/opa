@@ -1,10 +1,10 @@
 {
   "labels": {
-    "id": "0e82b58c-d645-408e-9117-82be944ae3b4",
+    "id": "aac915be-0ba6-4bd7-bcf9-3ec0df6b95a4",
     "region": "eu-west-1",
-    "version": "1.22.2"
+    "version": "1.23.2"
   },
-  "decision_id": "f1794986-df06-473d-8987-a8af40e84051",
+  "decision_id": "80fa34ba-57ca-4580-a9f3-77f1ee7aebd3",
   "bundles": {
     "authz": {
       "revision": "rev-1"
@@ -15,11 +15,11 @@
     {}
   ],
   "nd_builtin_cache": {},
-  "requested_by": "127.0.0.1:51774",
-  "timestamp": "2026-11-07T10:29:09.696390726Z",
+  "requested_by": "127.0.0.1:53220",
+  "timestamp": "2026-12-14T23:29:18.326121396Z",
   "metrics": {
-    "timer_rego_query_compile_ns": 67705,
-    "timer_rego_query_eval_ns": 58466,
+    "timer_rego_query_compile_ns": 64437,
+    "timer_rego_query_eval_ns": 73324,
     "timer_server_handler_ns": 0
   },
   "req_id": 7,

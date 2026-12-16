@@ -1,5 +1,5 @@
 # metamodel_version: 1.12.0
-# version: 1.22.4
+# version: 1.23.2
 enum OpaBundleType
   {
     delta
@@ -653,6 +653,7 @@ type OpaMakeSetStmtBody
 
 type OpaManifest
   {
+    generated: Boolean
     revision: String!
     fileRegoVersions: [OpaFileRegoVersion]
     metadata: OpaObject

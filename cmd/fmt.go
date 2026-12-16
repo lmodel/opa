@@ -30,6 +30,7 @@ type fmtCommandParams struct {
 	regoV1           bool
 	v0Compatible     bool
 	v1Compatible     bool
+	v2Compatible     bool
 	checkResult      bool
 	dropV0Imports    bool
 	capabilitiesFlag *capabilitiesFlag
@@ -53,14 +54,16 @@ func (p *fmtCommandParams) regoVersion() ast.RegoVersion {
 	if p.regoV1 {
 		return ast.RegoV0CompatV1
 	}
-	// The '--v0-compatible' flag takes precedence over the '--v1-compatible' flag.
-	if p.v0Compatible {
-		return ast.RegoV0
+	return compatibleRegoVersion(p.v0Compatible, p.v1Compatible, p.v2Compatible)
+}
+
+func (p *fmtCommandParams) formatOptions() format.Opts {
+	return format.Opts{
+		RegoVersion:                   p.regoVersion(),
+		DropRedundantDirectiveImports: p.dropV0Imports,
+		Capabilities:                  p.capabilities(),
+		ParserOptions:                 p.parserOptions(),
 	}
-	if p.v1Compatible {
-		return ast.RegoV1
-	}
-	return ast.DefaultRegoVersion
 }
 
 // parserOptions returns the options for parsing the source to format.
@@ -73,6 +76,8 @@ func (p *fmtCommandParams) parserOptions() *ast.ParserOptions {
 	switch {
 	case p.v0Compatible:
 		popts.RegoVersion = ast.RegoV0
+	case p.v2Compatible:
+		popts.RegoVersion = ast.RegoV2
 	case p.v1Compatible:
 		popts.RegoVersion = ast.RegoV1
 	case p.regoV1:
@@ -161,13 +166,8 @@ func formatFile(params *fmtCommandParams, out io.Writer, filename string, info o
 
 	failOnChange := params.fail && !params.list && !params.diff
 
-	opts := format.Opts{
-		RegoVersion:                   params.regoVersion(),
-		DropRedundantDirectiveImports: params.dropV0Imports,
-		Capabilities:                  params.capabilities(),
-		ParserOptions:                 params.parserOptions(),
-		FailFast:                      failOnChange,
-	}
+	opts := params.formatOptions()
+	opts.FailFast = failOnChange
 
 	formatted, err := format.SourceWithOpts(filename, contents, opts)
 	if err != nil {
@@ -246,13 +246,7 @@ func formatStdin(params *fmtCommandParams, r io.Reader, w io.Writer) error {
 		return err
 	}
 
-	opts := format.Opts{
-		RegoVersion:   params.regoVersion(),
-		Capabilities:  params.capabilities(),
-		ParserOptions: params.parserOptions(),
-	}
-
-	formatted, err := format.SourceWithOpts("stdin", contents, opts)
+	formatted, err := format.SourceWithOpts("stdin", contents, params.formatOptions())
 	if err != nil {
 		return err
 	}
@@ -346,8 +340,7 @@ different Rego versions:
 	formatCommand.Flags().BoolVarP(&fmtParams.diff, "diff", "d", false, "only display a diff of the changes")
 	formatCommand.Flags().BoolVar(&fmtParams.fail, "fail", false, "non zero exit code on reformat")
 	addRegoV0V1FlagWithDescription(formatCommand.Flags(), &fmtParams.regoV1, false, "format module(s) to be compatible with both Rego v0 and v1")
-	addV0CompatibleFlag(formatCommand.Flags(), &fmtParams.v0Compatible)
-	addV1CompatibleFlag(formatCommand.Flags(), &fmtParams.v1Compatible)
+	addCompatibleFlag(formatCommand.Flags(), &fmtParams.v0Compatible, &fmtParams.v1Compatible, &fmtParams.v2Compatible)
 	formatCommand.Flags().BoolVar(&fmtParams.checkResult, "check-result", true, "assert that the formatted code is valid and can be successfully parsed")
 	formatCommand.Flags().BoolVar(&fmtParams.dropV0Imports, "drop-v0-imports", false, "drop v0 imports from the formatted code, such as 'rego.v1' and 'future.keywords'")
 	addCapabilitiesFlag(formatCommand.Flags(), fmtParams.capabilitiesFlag)

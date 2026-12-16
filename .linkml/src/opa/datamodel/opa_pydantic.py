@@ -30,7 +30,7 @@ from pydantic import (
 
 
 metamodel_version = "1.12.0"
-version = "1.22.4"
+version = "1.23.2"
 
 
 class ConfiguredBaseModel(BaseModel):
@@ -67,12 +67,12 @@ class LinkMLMeta(RootModel):
 
 
 linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_commit',
-                                         'value': 'ba39415db4b3c90cd68942a74b3cc2223ec2b23c'},
+                                         'value': '9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568'},
                      'upstream_license': {'tag': 'upstream_license',
                                           'value': 'Apache-2.0'},
                      'upstream_release_date': {'tag': 'upstream_release_date',
-                                               'value': '2026-11-05'},
-                     'upstream_tag': {'tag': 'upstream_tag', 'value': 'v1.22.4'}},
+                                               'value': '2026-12-09'},
+                     'upstream_tag': {'tag': 'upstream_tag', 'value': 'v1.23.2'}},
      'default_prefix': 'openpolicyagent',
      'default_range': 'string',
      'description': 'A LinkML model of eight of the JSON formats Open Policy Agent '
@@ -82,7 +82,7 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
                     'and the status report. Each module renders one format and '
                     "keeps OPA's keys, so the schema checks a document OPA writes "
                     'as it is, with no key renamed. The lokf adapt copy renames '
-                    'seven keys LOKF defines with another meaning.',
+                    'eight keys LOKF defines with another meaning.',
      'id': 'https://w3id.org/lmodel/opa',
      'imports': ['linkml:types',
                  'common',
@@ -105,7 +105,7 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
                              'prefix_reference': 'http://schema.org/'}},
      'see_also': ['https://lmodel.github.io/opa',
                   'https://www.openpolicyagent.org/docs'],
-     'source': 'https://github.com/open-policy-agent/opa/tree/ba39415db4b3c90cd68942a74b3cc2223ec2b23c',
+     'source': 'https://github.com/open-policy-agent/opa/tree/9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568',
      'source_file': 'src/opa/schema/opa.yaml',
      'title': 'Open Policy Agent (OPA)'} )
 
@@ -1462,13 +1462,20 @@ class OpaManifest(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exact_mappings': ['opa_manifest:Manifest'],
          'extra_slots': {'allowed': True},
          'from_schema': 'https://w3id.org/lmodel/opa/bundle_manifest',
-         'slot_usage': {'revision': {'description': "The bundle's revision, a string "
+         'slot_usage': {'generated': {'description': 'Whether a tool generated the '
+                                                     "bundle's policies. OPA then "
+                                                     'parses them without source '
+                                                     'locations.',
+                                      'name': 'generated',
+                                      'range': 'boolean'},
+                        'revision': {'description': "The bundle's revision, a string "
                                                     "the bundle's author chooses.",
                                      'name': 'revision',
                                      'range': 'string',
                                      'required': True}},
          'tree_root': True})
 
+    generated: Optional[bool] = Field(default=None, description="""Whether a tool generated the bundle's policies. OPA then parses them without source locations.""", json_schema_extra = { "linkml_meta": {'domain_of': ['OpaManifest'], 'slot_uri': 'openpolicyagent:generated'} })
     revision: str = Field(default=..., description="""The bundle's revision, a string the bundle's author chooses.""", json_schema_extra = { "linkml_meta": {'domain_of': ['OpaManifest', 'OpaDecisionLogEvent', 'OpaDecisionBundle'],
          'slot_uri': 'openpolicyagent:revision'} })
     file_rego_versions: Optional[dict[str, Union[int, OpaFileRegoVersion]]] = Field(default=None, description="""Rego versions for single files, which override `rego_version`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['OpaManifest']} })

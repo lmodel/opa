@@ -1,7 +1,7 @@
 package example;
 
 /* metamodel_version: 1.12.0 */
-/* version: 1.22.4 */
+/* version: 1.23.2 */
 import java.net.URI;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -16,6 +16,7 @@ import lombok.*;
 @EqualsAndHashCode(callSuper=false)
 public class OpaManifest  {
 
+  private Boolean generated;
   private String revision;
   private List<OpaFileRegoVersion> fileRegoVersions;
   private OpaObject metadata;
