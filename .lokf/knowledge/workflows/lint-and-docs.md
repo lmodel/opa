@@ -10,8 +10,10 @@ sources:
     resource: .github/workflows/lint-and-docs.yaml
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T04:10:40Z"
+  at: "2026-12-31T13:16:23Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/opa/knowledge/policies/security-policy
 ---
 
 # Lint and docs (lint-and-docs.yaml)

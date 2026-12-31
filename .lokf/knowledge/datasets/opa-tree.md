@@ -2,8 +2,8 @@
 type: Dataset
 id: https://w3id.org/lmodel/opa/knowledge/datasets/opa-tree
 genre: reference
-title: OPA's tree at v1.22.4
-description: Every file of OPA's release v1.22.4, listed with its git object hash in `.linkml/tests/upstream_tree.tsv`, which a test holds the checkout to.
+title: OPA's tree at v1.23.2
+description: Every file of OPA's release v1.23.2, listed with its git object hash in `.linkml/tests/upstream_tree.tsv`, which a test holds the checkout to.
 resource: .linkml/tests/upstream_tree.tsv
 derivedFrom:
   - https://w3id.org/lmodel/opa/knowledge/references/opa
@@ -16,7 +16,7 @@ sources:
     title: the docstring
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T04:10:40Z"
+  at: "2026-12-31T13:16:23Z"
 status: draft
 ---
 

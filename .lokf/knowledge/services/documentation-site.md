@@ -9,14 +9,15 @@ sources:
   - id: site.toml
     resource: website/site.toml
     title: the site's address, title and redirects
+    excerpt: to = ".linkml/docs/about.md"
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:27:54Z"
+  at: "2026-12-31T13:16:23Z"
 status: draft
 ---
 
 # Documentation site
 
-The site takes its home page from `.linkml/README.md`, its docs from `.linkml/docs/` and its schema pages from gen-doc.[^site.toml] It redirects the old mkdocs site's addresses under `/elements/` to `/schema/`.[^site.toml]
+The site takes its home page from `.linkml/README.md`, its docs from `.linkml/docs/` and its schema pages from gen-doc.[^site.toml] It redirects `about` to `.linkml/docs/about.md`, and keeps `schema/*` addresses as they are.[^site.toml]
 
 [^site.toml]: website/site.toml, the site's address, title and redirects

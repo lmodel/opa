@@ -15,6 +15,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-07T10:31:22Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:16:23Z"
 ---
 
 # Where the model differs from OPA's JSON Schemas

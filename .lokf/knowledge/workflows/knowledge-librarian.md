@@ -8,14 +8,19 @@ resource: .github/workflows/knowledge-librarian.yaml
 sources:
   - id: knowledge-librarian.yaml
     resource: .github/workflows/knowledge-librarian.yaml
+    excerpt: Install ktl-librarian fresh on every run, from the ktl package that
+  - id: pyproject.toml
+    resource: .lokf/pyproject.toml
+    excerpt: '"ktl==0.80.0",'
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T04:10:40Z"
+  at: "2026-12-31T13:16:23Z"
 status: draft
 ---
 
 # Knowledge librarian (knowledge-librarian.yaml)
 
-The workflow pins the skills to v0.62.0.[^knowledge-librarian.yaml]
+The workflow installs the ktl-librarian skill fresh on every run, from the ktl package `.lokf/pyproject.toml` pins.[^knowledge-librarian.yaml] That pin is currently `ktl==0.80.0`.[^pyproject.toml]
 
 [^knowledge-librarian.yaml]: .github/workflows/knowledge-librarian.yaml
+[^pyproject.toml]: .lokf/pyproject.toml

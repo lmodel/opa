@@ -17,6 +17,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T21:00:06Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:16:23Z"
 ---
 
 # The fork layout

@@ -18,6 +18,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-07T11:24:45Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:16:23Z"
 ---
 
 # Parity allowances
