@@ -1,5 +1,25 @@
 # Change Log
 
+## 2026-12-31
+
+* **Changed**: the adapt copy renames eight of OPA's keys, not seven; `.linkml/README.md` and `test_schema_rules.py` both list eight.
+* **Changed**: the schema now models OPA v1.23.2, not v1.22.4; `.linkml/src/opa/schema/opa.yaml` and `.linkml/NOTICE` both pin the later release.
+* **Changed**: the pinned OPA release moved to v1.23.2; `.linkml/NOTICE` and the schema's `upstream_tag` annotation both say so.
+* **Changed**: the merged OPA release moved to v1.23.2 (commit 9ac2f8c92bde3bc3e5fce0d115c60351b5fc3568); `.linkml/NOTICE` no longer names v1.22.4.
+* **Changed**: the source map names OPA's release v1.23.2, the tag `.linkml/NOTICE` now pins.
+* **Changed**: `website/site.toml` redirects `about` to `.linkml/docs/about.md` and keeps `schema/*` as is; the `/elements/` to `/schema/` pairing was only ever the file's commented-out example, never an active redirect.
+* **Changed**: the skill pin lives in `.lokf/pyproject.toml` (now `ktl==0.80.0`), not the workflow file; the workflow installs whatever that file pins, and the weekly sync moves the pin.
+* **Changed**: the release playbook now references the semantic-release workflow that carries it out, as its own description already named.
+* **Changed**: semantic-release now references the knowledge-release workflow it dispatches, as its own description already named.
+* **Changed**: the security policy now references the upstream-watch workflow, the one its own text names as reading the GitHub API alone.
+* **Changed**: the AI covenant now references where the model differs from OPA, the list its own text says is kept.
+* **Changed**: upstream watch now names the OPA tree pin it checks every week.
+* **Changed**: the playbook now references the weekly watch whose issue starts it, as its own body already said.
+* **Changed**: the website workflow now names the documentation site it builds from `website/` and publishes.
+* **Changed**: build and test now names the adapt copy its own body says it checks.
+* **Changed**: the knowledge-release workflow now names the adapt copy its own description says it attaches to a release.
+* **Changed**: lint and docs now names the security policy whose word budget it holds, SECURITY.md among the governance files it checks.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

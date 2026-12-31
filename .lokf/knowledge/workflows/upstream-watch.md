@@ -13,8 +13,10 @@ sources:
     title: the docstring
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T10:31:22Z"
+  at: "2026-12-31T13:16:23Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/opa/knowledge/datasets/opa-tree
 ---
 
 # Upstream watch (upstream-watch.yaml)

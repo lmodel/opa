@@ -12,6 +12,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-07T04:10:40Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-31T13:16:23Z"
 ---
 
 # Knowledge registrar (knowledge-registrar.yaml)
